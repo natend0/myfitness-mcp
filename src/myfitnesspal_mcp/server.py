@@ -35,6 +35,7 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse, Response
 
 from . import cookie_loader
+from .exercise_tools import register_exercise_tools
 from .jwt_auth import JWTAuthConfig, JWTAuthMiddleware, JWTVerifier
 from .oauth_provider import SinglePasscodeOAuthProvider
 
@@ -2974,6 +2975,10 @@ async def mfp_get_report(params: GetReportInput) -> str:
 
     except Exception as e:
         return f"Error getting report: {str(e)}"
+
+
+# Register exercise diary tools on the existing authenticated MCP server.
+register_exercise_tools(mcp, get_mfp_client, _mfp_api_headers)
 
 
 # ============================================================================
